@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>C1 Final Test - JS2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:#6A1B9A;min-height:100vh;padding:20px}.container{max-width:800px;margin:0 auto}.header{background:#fff;border-radius:20px;padding:30px;margin-bottom:20px;text-align:center}.header h1{color:#6A1B9A;font-size:1.5em;margin-bottom:10px}.badge{background:#ef4444;color:#fff;padding:4px 12px;border-radius:20px;font-size:.8em;display:inline-block;white-space:nowrap;vertical-align:middle;margin-left:6px}.level-badge{background:#6A1B9A;color:#fff;padding:6px 16px;border-radius:20px;display:inline-block;margin-bottom:15px}.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px}.card h2{color:#6A1B9A;margin-bottom:15px}label{font-weight:600;display:block;margin-bottom:8px}input,select,textarea{width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:12px;font-size:16px;margin-bottom:15px;font-family:inherit}textarea{min-height:120px;resize:vertical}.btn{background:#6A1B9A;color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;width:100%;margin-top:10px}.btn-orange{background:#F5A623}.btn-green{background:#22c55e}.section{display:none}.section.active{display:block}.question{background:#f8f9fa;border-radius:12px;padding:20px;margin:15px 0}.question-num{background:#6A1B9A;color:#fff;width:32px;height:32px;min-width:32px;max-width:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-right:12px;font-size:14px;flex-shrink:0;aspect-ratio:1/1;line-height:1;padding:0;box-sizing:border-box}.question h4{margin-bottom:15px;display:flex;align-items:flex-start;-webkit-user-select:none;user-select:none}.question h4 span{flex:1}.option{padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;gap:12px;-webkit-user-select:none;user-select:none}.option:hover{border-color:#6A1B9A;background:#f3e5f5}.option.selected{border-color:#6A1B9A;background:#e1bee7}.option.correct{border-color:#22c55e;background:#f0fdf4}.option.incorrect{border-color:#ef4444;background:#fef2f2}.circle{width:26px;height:26px;min-width:26px;max-width:26px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;flex-shrink:0;aspect-ratio:1/1;box-sizing:border-box}.option.selected .circle{background:#6A1B9A;border-color:#6A1B9A;color:#fff}.option.correct .circle{background:#22c55e;border-color:#22c55e;color:#fff}.option.incorrect .circle{background:#ef4444;border-color:#ef4444;color:#fff}.progress{height:10px;background:#e0e0e0;border-radius:5px;margin-bottom:15px}.progress-bar{height:100%;background:linear-gradient(90deg,#6A1B9A,#AB47BC);border-radius:5px}.score-card{background:linear-gradient(135deg,#6A1B9A,#8E24AA);border-radius:20px;padding:35px;color:#fff;text-align:center}.score-big{font-size:4em;font-weight:700}.result-box{background:rgba(255,255,255,.15);border-radius:12px;padding:20px;margin-top:20px}.links-section{background:#fff;border-radius:16px;padding:25px;margin-top:20px}.links-section h3{color:#6A1B9A;margin-bottom:20px;text-align:center}.link-btn{display:block;padding:18px;border-radius:12px;margin-bottom:15px;text-decoration:none;font-weight:600;text-align:center}.link-btn.survey{background:#9c27b0;color:#fff}.link-btn.premium{background:#22c55e;color:#fff}.link-btn.waitlist{background:#F5A623;color:#fff}.applied-msg{background:#f3e5f5;border:2px solid #6A1B9A;border-radius:12px;padding:15px;color:#6A1B9A;font-weight:600;text-align:center;margin-top:15px}.timer{background:#fff3cd;border:2px solid #ffc107;border-radius:12px;padding:15px;text-align:center;margin-bottom:20px}.timer-text{font-size:1.8em;font-weight:700;color:#856404}.timer.warning{background:#ffebee;border-color:#ef5350}.timer.warning .timer-text{color:#c62828}.instructions{background:#f3e5f5;border-left:4px solid #6A1B9A;padding:15px 20px;border-radius:0 12px 12px 0;margin-bottom:20px}.category-label{background:#f3e5f5;color:#6A1B9A;padding:8px 15px;border-radius:8px;font-weight:600;margin:25px 0 15px;display:inline-block;-webkit-user-select:none;user-select:none}.not-submitted{background:#ffebee;border:2px solid #ef5350;border-radius:12px;padding:20px;text-align:center}.not-submitted h3{color:#c62828;margin-bottom:10px}.not-submitted p{color:#333}.submitted-success{background:#e8f5e9;border:2px solid #66bb6a;border-radius:12px;padding:20px;text-align:center;display:none}.writing-prompt{background:#fff3cd;border:1px solid #ffc107;border-radius:12px;padding:20px;margin-bottom:20px}.writing-prompt h4{color:#856404;margin-bottom:10px}.word-count{text-align:right;color:#888;font-size:14px;margin-top:5px}.integrity-banner{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;padding:12px 20px;border-radius:10px;margin-bottom:15px;font-size:14px}.tab-warning{position:fixed;top:0;left:0;right:0;background:#ef4444;color:#fff;padding:15px;text-align:center;font-weight:600;z-index:9999;display:none}.rules-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;z-index:9999}.rules-box{background:#fff;padding:40px;border-radius:20px;max-width:500px;text-align:center;margin:20px}.rules-box h2{color:#6A1B9A;margin-bottom:15px}.rules-box ul{text-align:left;margin:20px 0;line-height:2}.rules-box .warning-text{color:#ef4444;font-weight:600;margin:20px 0;padding:15px;background:#fef2f2;border-radius:10px}.blocked-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#6A1B9A;display:none;align-items:center;justify-content:center;z-index:99999}.blocked-box{background:#fff;padding:40px;border-radius:20px;max-width:500px;text-align:center}.blocked-box h2{color:#ef4444;margin-bottom:15px}
+@media(max-width:600px){body{padding:10px}.header{padding:20px 18px}.header h1{font-size:1.25em}.card{padding:20px}.question{padding:16px}.question h4{font-size:15px}.question-num{width:30px;height:30px;min-width:30px;max-width:30px;font-size:13px;margin-right:10px}.option{padding:12px}.btn{padding:14px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div class="level-badge">CEFR Level C1 - Advanced</div><h1>📝 JS2 Final Test <span class="badge">30 Questions</span></h1><p>Job Skills 2 - Term 1/2026</p></div>
+<div class="section active" id="start"><div class="card"><h2>Welcome to Your Final Test!</h2><div class="instructions"><ul style="padding-left:20px"><li>30 multiple-choice questions</li><li>40 minutes to complete</li><li>Writing section at the end</li><li><strong style="color:#ef4444">⚠️ You can only take this test ONE TIME</strong></li></ul><div style="background:#e3f2fd;border-left:4px solid #1976d2;border-radius:8px;padding:12px 15px;margin-top:12px;color:#0d47a1;font-size:14px"><strong>📋 How your test is scored:</strong><br>✓ <strong>Multiple-choice section:</strong> graded automatically — you will see your score immediately at the end.<br>✓ <strong>Writing section:</strong> your teacher will read and grade your writing personally and give you the score.</div></div><div class="integrity-banner">🛡️ <strong>Academic Integrity:</strong> This test monitors activity. Do not leave this tab or copy content.</div><label>Your Full Name (for CERTIFICATE)</label><input type="text" id="studentName" placeholder="Enter your full name..."><label>Your Class</label><input type="hidden" id="teacherName" value=""><select id="studentClass" onchange="setTeacher(this)">
+<option value="">-- Select your class --</option>
+<optgroup label="Hector Amaya">
+<option value="3095" data-teacher="Hector Amaya">3095 - Mon/Wed 8:30 PM (Hector)</option>
+<option value="3100" data-teacher="Hector Amaya">3100 - Tue/Thu 6:30 PM (Hector)</option>
+</optgroup>
+</select><button class="btn" onclick="showRules()">Start Test →</button></div></div>
+<div class="section" id="test"><div class="tab-warning" id="tabWarning">⚠️ You left the test tab!</div><div class="card"><div class="timer" id="timerBox"><div>⏱️ Time</div><div class="timer-text" id="timer">40:00</div></div><div class="progress-text"><span>Progress</span><span id="answeredCount">0/30</span></div><div class="progress"><div class="progress-bar" id="progressBar" style="width:0%"></div></div><div id="questionsContainer"></div><button class="btn btn-orange" onclick="submitTest()" style="margin-top:25px">Submit Test ✓</button></div></div>
+<div class="section" id="writing"><div class="card"><h2>✍️ Writing Section</h2><div class="timer" id="writingTimerBox"><div>⏱️ Writing Time Remaining</div><div class="timer-text" id="writingTimer">15:00</div></div><div class="instructions" style="margin-bottom:20px"><h4 style="color:#6A1B9A;margin-bottom:10px">📋 Writing Instructions — Read Carefully!</h4><ul style="padding-left:20px;line-height:2"><li>⏱️ You have <strong>15 minutes</strong> to complete this section</li><li>📝 Write a <strong>business pitch</strong> for a side hustle idea</li><li>✅ Write <strong>at least 60 words</strong> (minimum requirement)</li><li>📏 Aim for <strong>8–10 well-developed sentences</strong></li></ul></div><div class="writing-prompt"><div style="background:#e3f2fd;border-left:4px solid #1976d2;border-radius:8px;padding:12px 15px;margin-bottom:15px;color:#0d47a1;font-size:14px"><strong>👩‍🏫 Reminder:</strong> Your teacher will read and grade your writing personally. You will not see a writing score on the results page — your teacher will give you that score later.</div><h4>📝 Write a business pitch for a side hustle (8–10 sentences, minimum 60 words):</h4><ul style="padding-left:20px"><li>What is your business idea?</li><li>Who is your target market?</li><li>How will you make money? (Use: "We will be offering...")</li><li>What makes your idea different from competitors?</li><li>What are your goals for the first year?</li></ul></div><textarea id="writingAnswer" placeholder="My business idea is..."></textarea><div class="word-count">Words: <span id="wordCount">0</span> <span id="wordMin" style="color:#ef4444;font-weight:600;display:none">— Minimum 60 words required</span><span id="wordOk" style="color:#22c55e;font-weight:600;display:none">✅ Minimum reached!</span></div><button class="btn btn-green" onclick="submitWriting()">Submit & See Results →</button></div></div>
+<div class="section" id="results"><div class="score-card"><p style="opacity:.8">🎉 Test Complete!</p><div style="opacity:.85;font-size:.9em;margin-bottom:5px">Multiple-Choice Score</div><div class="score-big" id="finalScore">0/30</div><div id="percentage" style="font-size:1.2em;margin-top:10px">0%</div><p id="studentDisplay" style="margin-top:15px"></p><div class="result-box"><h3>📊 Your Multiple-Choice Result</h3><p id="resultMessage"></p></div><div style="background:#fff3cd;border:2px solid #ffc107;border-radius:12px;padding:14px;margin-top:15px;color:#856404"><strong>✍️ Writing Section</strong><br><span style="font-size:.95em">This score above only includes your multiple-choice answers. Your teacher will read and grade your writing personally and give you that score later.</span></div></div><div class="card" style="margin-top:20px"><div class="not-submitted" id="notSubmittedWarning"><h3>⚠️ NOT YET SUBMITTED</h3><p>Click below to submit</p></div><div class="submitted-success" id="submittedSuccess"><h3>✅ Submitted!</h3></div><button class="btn btn-orange" id="submitBtn" onclick="submitToTeacher()" style="margin-top:15px;font-size:18px;padding:18px">📤 Submit to Teacher</button></div><div class="links-section"><h3>📋 What's Next?</h3><a href="https://f4m0tbsjd6f.typeform.com/to/niGGm7g7" target="_blank" class="link-btn survey">📊 Take Our Survey</a><a href="https://sqaeducation.org/upgrade-to-premium/" target="_blank" class="link-btn premium">⭐ Upgrade to Premium</a><a href="https://sqaeducation.org/login/" target="_blank" class="link-btn waitlist">⏳ Waitlist</a><div class="applied-msg">✅ See you next term! 🎓</div></div></div>
+</div>
+<div class="rules-overlay" id="rulesModal"><div class="rules-box"><h2>📋 Test Rules</h2><ul><li>🚫 Do NOT leave this tab</li><li>🚫 Do NOT copy or search online</li><li>🚫 Do NOT use other devices</li><li>✅ Answer by yourself</li></ul><div class="warning-text">⚠️ ONE TIME only. Activity monitored.</div><button onclick="acceptRules()" style="background:#6A1B9A;color:white;border:none;padding:15px 40px;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer;width:100%">I Understand - Begin Test</button></div></div>
+<div class="blocked-overlay" id="blockedModal"><div class="blocked-box"><h2>🚫 Test Already Completed</h2><p style="margin:20px 0">You have already taken this test.</p><div style="margin-top:20px;padding:20px;background:#f5f5f5;border-radius:10px"><p id="previousAttempt"></p></div></div></div>
+<script>
+const TEST_ID='SQA_C1_JS2_Final_Test_T1_2026';const SESSION='16';const LEVEL='C1';let studentName='',studentClass='',score=0,writingText='',timerInterval,timeLeft=40*60;let shuffledQuestions=[],tabSwitchCount=0,suspiciousActivity=[],fastAnswers=0;const MIN_TIME=3000;let writingTimeLeft=15*60,writingTimerInterval;
+let scoreVocab=0,scoreGrammar=0,maxVocab=0,maxGrammar=0;
+function setTeacher(sel){var opt=sel.options[sel.selectedIndex];var th=document.getElementById('teacherName');if(th)th.value=opt?(opt.getAttribute('data-teacher')||''):'';}
+const originalQuestions=[
+{cat:"Networking",q:"After meeting a potential employer at an event, you should:",opts:["ask for a job immediately","never follow-up","start gossiping about your colleagues","talk about opportunities naturally"],correct:3},
+{cat:"Conditionals",q:"If you _____ the project clearly, the team _____ understand better.",opts:["explaining, would","explained, will","explain, will","explains, would"],correct:2},
+{cat:"Vocabulary",q:"I moonlight as a designer. What does \"moonlight\" mean?",opts:["Complaining","Creating a business plan","Working a second job","Investing in a new startup"],correct:2},
+{cat:"Vocabulary",q:"_____ is money made after covering costs.",opts:["Price","Profit","Product","Payment"],correct:1},
+{cat:"Phrasal Verbs",q:"\"Take on\" is used when you are:",opts:["Accepting new responsibility","Moving to a new place","Looking for information","Trusting someone"],correct:0},
+{cat:"Conditionals",q:"If the hotel staff _____ better training, complaints _____ decrease.",opts:["will be receive, will","receive, have","receives, would","receive, would"],correct:3},
+{cat:"Vocabulary",q:"Learning the spoken languages, joining clubs, and adapting to customs are examples of:",opts:["Integration","US Citizenship Test","Diversity","Heritage"],correct:0},
+{cat:"Vocabulary",q:"Businesses looking for financial support need:",opts:["Startup","Scalability","Paperwork","Investment"],correct:3},
+{cat:"Vocabulary",q:"Studying customer preferences before launching a product is called:",opts:["Market Research","Pitch","Entrepreneurs","Borrowing money"],correct:0},
+{cat:"Future Continuous",q:"Don't call me at 8PM, I _____ the house.",opts:["will be cleaning","cleaning","will cleaned","cleans"],correct:0},
+{cat:"Modal Verbs",q:"Which sentence uses \"should\" correctly to give advice?",opts:["He should talks.","He should talking to a therapist.","He should to talk.","He should talk to a therapist."],correct:3},
+{cat:"Vocabulary",q:"When a person becomes unconscious, a doctor performs _____ to help breathing.",opts:["CPR","therapy","bandaging","diagnosis"],correct:0},
+{cat:"Vocabulary",q:"What does \"boost\" mean?",opts:["To arrange items","To maintain a certain level","To increase or improve","To reduce intensity"],correct:2},
+{cat:"Vocabulary",q:"The process to obtain full legal rights as a permanent resident is called:",opts:["Immigration","Integration","Identity","Citizenship"],correct:3},
+{cat:"Vocabulary",q:"What is the name for a healthcare professional who arrives at the accident scene to provide life-saving care before the hospital:",opts:["pharmacist","dentist","receptionist","paramedic"],correct:3},
+{cat:"Future",q:"By summer, they _____ delivery services in 3 cities.",opts:["will offer","offer","would to offer","is offering"],correct:0},
+{cat:"Conditionals",q:"If you _____ help, I _____ happy to assist.",opts:["needs, is","needed, would to be","would need, will","need, will be"],correct:3},
+{cat:"Future Continuous",q:"Next Monday at 3PM, I _____ at the airport.",opts:["waits","will waited","will be waiting","am wait"],correct:2},
+{cat:"Vocabulary",q:"A coworker talking about workplace frustrations is likely to:",opts:["Praise","Approve","Smile","Complain"],correct:3},
+{cat:"Vocabulary",q:"What does \"set apart\" mean?",opts:["To reserve money","To cancel an appointment","To escape","To make someone or something stand out as different"],correct:3},
+{cat:"Vocabulary",q:"Feeling overwhelmed by new customs after relocating is called:",opts:["Culture Shock","Identity","Heritage","Diversity"],correct:0},
+{cat:"Reported Speech",q:"He said he _____ the project yesterday.",opts:["will finish","finishes","have finished","would finish"],correct:3},
+{cat:"Conditionals",q:"If the project _____ more resources, the team _____ ahead of time.",opts:["had, will finished","has, would finish","have, would finished","had, would finish"],correct:3},
+{cat:"Vocabulary",q:"A second job that brings in extra income outside of a primary, full-time job is called a:",opts:["volunteer opportunity","hobby","overtime","side hustle"],correct:3},
+{cat:"Vocabulary",q:"After naturalization, Maria is officially a _____ of Canada.",opts:["citizen","public servant","tourist","visitor"],correct:0},
+{cat:"Conditionals",q:"\"We _____ on time if everyone _____ their part.\"",opts:["will finished, has done","finishes, do","finished, did","will finish, does"],correct:3},
+{cat:"Phrasal Verbs",q:"\"Get along\" in community means:",opts:["Move quickly","Be friendly with others","Compete","Organize meetings"],correct:1},
+{cat:"Vocabulary",q:"A ____________ recognizes effort or achievement.",opts:["reward","penalty","talent","timeline"],correct:0},
+{cat:"Vocabulary",q:"A small space at an event where a company gives information is called a:",opts:["booth","pitch","entry-level position","paperwork"],correct:0},
+{cat:"Polite Language",q:"Which customer service question is rude?",opts:["Could you tell me when store closes?","Can you explain how this works?","Do you know where exit is?","What do you want?"],correct:3}
+];
+// checkPreviousAttempt removed: retakes allowed on this version.
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffleQuestions(qs){return shuffle(qs).map(q=>{const opts=q.opts.map((o,i)=>({text:o,wasCorrect:i===q.correct}));const sh=shuffle(opts);return{...q,opts:sh.map(o=>o.text),correct:sh.findIndex(o=>o.wasCorrect)};});}
+function initAntiCheat(){document.addEventListener('contextmenu',e=>{e.preventDefault();log('R-click');toast('Right-click disabled');});document.addEventListener('copy',e=>{if(e.target.id!=='writingAnswer'){e.preventDefault();log('Copy');toast('Copying disabled');}});document.addEventListener('keydown',e=>{if((e.ctrlKey&&['c','v','x','u','f','p','s'].includes(e.key.toLowerCase()))||(e.ctrlKey&&e.shiftKey)||e.key==='F12'){if(!(e.key.toLowerCase()==='v'&&e.target.id==='writingAnswer')){e.preventDefault();log('Key:'+e.key);toast('Disabled');}}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.getElementById('test').classList.contains('active')){tabSwitchCount++;log('Tab #'+tabSwitchCount);document.getElementById('tabWarning').style.display='block';if(tabSwitchCount>=1)setTimeout(()=>alert('⚠️ You left the test! This is recorded.'),100);}else{setTimeout(()=>document.getElementById('tabWarning').style.display='none',2000);}});}
+function log(a){suspiciousActivity.push(new Date().toLocaleTimeString()+':'+a);}function toast(m){const t=document.createElement('div');t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#ef4444;color:white;padding:12px 24px;border-radius:8px;font-weight:600;z-index:10000';t.textContent='⚠️ '+m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}function getReport(){let r=[];if(tabSwitchCount>0)r.push('Tabs:'+tabSwitchCount);if(fastAnswers>0)r.push('Fast:'+fastAnswers);if(suspiciousActivity.length>0)r.push('Flags:'+suspiciousActivity.length);return r.length?'⚠️'+r.join(','):'✅Clean';}
+function showRules(){studentName=document.getElementById('studentName').value.trim();studentClass=document.getElementById('studentClass').value;if(!studentName||!studentClass){alert('Enter name and select class');return;}document.getElementById('rulesModal').style.display='flex';}
+function acceptRules(){document.getElementById('rulesModal').style.display='none';initAntiCheat();shuffledQuestions=shuffleQuestions(originalQuestions);renderQuestions();document.getElementById('start').classList.remove('active');document.getElementById('test').classList.add('active');startTimer();localStorage.setItem(TEST_ID+'_started',JSON.stringify({name:studentName,started:new Date().toISOString()}));window.scrollTo(0,0);}
+function renderQuestions(){let html='',cat='';shuffledQuestions.forEach((q,i)=>{if(q.cat!==cat){cat=q.cat;html+=`<div class="category-label">📚 ${cat}</div>`;}html+=`<div class="question"><h4><span class="question-num">${i+1}</span><span>${q.q}</span></h4><div>`;q.opts.forEach((o,j)=>{html+=`<div class="option" data-q="${i}" data-v="${j}" onclick="selectAnswer(this,${i})"><div class="circle">${String.fromCharCode(65+j)}</div><span>${o}</span></div>`;});html+=`</div></div>`;});document.getElementById('questionsContainer').innerHTML=html;window.qTimes={};shuffledQuestions.forEach((_,i)=>window.qTimes[i]=Date.now());}
+function selectAnswer(el,qi){if(window.qTimes[qi]&&Date.now()-window.qTimes[qi]<MIN_TIME){fastAnswers++;log('Fast Q'+(qi+1));}document.querySelectorAll(`.option[data-q="${qi}"]`).forEach(o=>o.classList.remove('selected'));el.classList.add('selected');document.getElementById('answeredCount').textContent=document.querySelectorAll('.option.selected').length+'/30';document.getElementById('progressBar').style.width=(document.querySelectorAll('.option.selected').length/30*100)+'%';window.qTimes[qi]=Date.now();}
+function startTimer(){timerInterval=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=Math.floor(timeLeft/60)+':'+String(timeLeft%60).padStart(2,'0');if(timeLeft<=300)document.getElementById('timerBox').classList.add('warning');if(timeLeft<=0){clearInterval(timerInterval);submitTest();}},1000);}
+function submitTest(){clearInterval(timerInterval);score=0;scoreVocab=0;scoreGrammar=0;maxVocab=0;maxGrammar=0;shuffledQuestions.forEach((q,i)=>{const isVocab=(q.cat==='Vocabulary');if(isVocab)maxVocab++;else maxGrammar++;const sel=document.querySelector(`.option[data-q="${i}"].selected`);if(sel){if(parseInt(sel.dataset.v)===q.correct){score++;if(isVocab)scoreVocab++;else scoreGrammar++;sel.classList.add('correct');}else{sel.classList.add('incorrect');document.querySelector(`.option[data-q="${i}"][data-v="${q.correct}"]`).classList.add('correct');}}else{document.querySelector(`.option[data-q="${i}"][data-v="${q.correct}"]`).classList.add('correct');}});document.getElementById('test').classList.remove('active');document.getElementById('writing').classList.add('active');startWritingTimer();window.scrollTo(0,0);}
+function startWritingTimer(){writingTimerInterval=setInterval(()=>{writingTimeLeft--;const m=Math.floor(writingTimeLeft/60);const s=String(writingTimeLeft%60).padStart(2,'0');document.getElementById('writingTimer').textContent=m+':'+s;if(writingTimeLeft<=180)document.getElementById('writingTimerBox').classList.add('warning');if(writingTimeLeft<=0){clearInterval(writingTimerInterval);alert('⏰ Writing time is up! Your response will be submitted.');submitWriting();}},1000);}
+document.addEventListener('DOMContentLoaded',()=>{/* previous-attempt lock removed: retakes allowed */const w=document.getElementById('writingAnswer');if(w)w.addEventListener('input',function(){const count=this.value.trim().split(/\s+/).filter(x=>x).length;document.getElementById('wordCount').textContent=count;if(count>0&&count<60){document.getElementById('wordMin').style.display='inline';document.getElementById('wordOk').style.display='none';}else if(count>=60){document.getElementById('wordMin').style.display='none';document.getElementById('wordOk').style.display='inline';}else{document.getElementById('wordMin').style.display='none';document.getElementById('wordOk').style.display='none';}});});
+function submitWriting(){clearInterval(writingTimerInterval);writingText=document.getElementById('writingAnswer').value.trim();const wc=writingText.split(/\s+/).filter(x=>x).length;if(wc<60&&!confirm('⚠️ You have only written '+wc+' words. The minimum is 60 words. Submit anyway?'))return;if(writingText.length<20&&!confirm('Writing short?'))return;const pct=Math.round(score/30*100);document.getElementById('finalScore').textContent=score+'/30';document.getElementById('percentage').textContent=pct+'%';document.getElementById('studentDisplay').textContent=studentName+' • '+studentClass;document.getElementById('resultMessage').textContent=pct>=85?'🌟 Excellent! Approaching C2!':pct>=70?'👍 Good!':pct>=50?'📚 Keep practicing.':'💪 More practice needed.';localStorage.setItem(TEST_ID,JSON.stringify({name:studentName,class:studentClass,score:score+'/30',pct:pct+'%',date:new Date().toLocaleString()}));document.getElementById('writing').classList.remove('active');document.getElementById('results').classList.add('active');window.scrollTo(0,0);}
+function submitToTeacher(){
+    const btn=document.getElementById('submitBtn');
+    if(btn)btn.disabled=true;
+
+    const pct=Math.round(score/30*100);
+    const integrityNote=typeof tabSwitchCount!=='undefined'&&tabSwitchCount>0?' [Tab switches: '+tabSwitchCount+']':'';
+    const report=typeof getReport==='function'?'\n\n---\nIntegrity: '+getReport():'';
+
+    // Re-read textarea in case student edited after initial submitWriting capture
+    const ta=document.getElementById('writingAnswer');
+    if(ta)writingText=ta.value.trim();
+    const writingContent=writingText+(typeof tabSwitchCount!=='undefined'&&tabSwitchCount>0?'\n\n[INTEGRITY NOTE: Student left test tab '+tabSwitchCount+' time(s)]':'')+report;
+
+    const teacherVal=document.getElementById('teacherName')?document.getElementById('teacherName').value:'';
+    // There is NO Reading category on the C1 Final Test → 0/0
+    // Vocab comes from Vocabulary questions, Grammar from everything else
+    // Writing is NOT auto-scored → teacher grades manually
+    // No speaking section → N/A
+    const readingField='0/0';
+    const vocabField=scoreVocab+'/'+(maxVocab||0);
+    const writingScoreField='Teacher will grade';
+    const speakingScoreField='N/A';
+    const grammarField=scoreGrammar+'/'+(maxGrammar||0);
+
+    const submissionData={
+        name: studentName+integrityNote,
+        className: studentClass,
+        session: SESSION,                        // '16'
+        reading: readingField,
+        vocab: vocabField,
+        writingScore: writingScoreField,
+        speakingScore: speakingScoreField,
+        grammarScore: grammarField,
+        pct: pct+'%',
+        writing: writingContent,
+        speakingTranscript: 'No speaking section in Final Test',
+        teacher: teacherVal,
+        totalScore: score+'/30',
+        level: LEVEL
+    };
+
+    // SAFETY NET 1: Save to localStorage immediately
+    try{
+        const backup={...submissionData, timestamp: new Date().toISOString(), testId: typeof TEST_ID!=='undefined'?TEST_ID:'unknown'};
+        localStorage.setItem('SQA_BACKUP_'+Date.now(), JSON.stringify(backup));
+    }catch(e){}
+
+    // Status UI
+    const statusEl=document.getElementById('submittedSuccess');
+    const warningEl=document.getElementById('notSubmittedWarning');
+    if(statusEl)statusEl.innerHTML='<div style="padding:15px;text-align:center"><div id="submitSpinner" style="font-size:1.5em">⏳</div><div id="submitStatus" style="margin-top:8px;font-weight:600;color:#856404">Submitting... attempt 1 of 3</div></div>';
+    if(statusEl)statusEl.style.display='block';
+    if(warningEl)warningEl.style.display='none';
+
+    // SAFETY NET 2: Retry logic — 3 attempts
+    let attempt=0;
+    const maxAttempts=3;
+
+    function buildFormData(){
+        // Unified C1 homework form mapping (same as Classes 7-14 + Review 15):
+        //   entry.154629934   → B  Student Name
+        //   entry.771629595   → C  Class (3091/3093)
+        //   entry.1564061356  → D  Session ('16' for Final)
+        //   entry.1994438750  → E  Reading score ('0/0' — no Reading on Final)
+        //   entry.1169985852  → F  Vocab score
+        //   entry.66378887    → G  Writing score ('Teacher will grade')
+        //   entry.665897330   → H  Speaking score ('N/A')
+        //   entry.1528226896  → I  Grammar score
+        //   entry.543147037   → J  Percentage
+        //   entry.301386877   → K  Writing text
+        //   entry.1035810181  → L  Speaking transcript ('No speaking section in Final Test')
+        //   entry.1451249480  → M  Teacher
+        const fd=new FormData();
+        fd.append('entry.154629934',submissionData.name);
+        fd.append('entry.771629595',submissionData.className);
+        fd.append('entry.1564061356',submissionData.session);
+        fd.append('entry.1994438750',submissionData.reading);
+        fd.append('entry.1169985852',submissionData.vocab);
+        fd.append('entry.66378887',submissionData.writingScore);
+        fd.append('entry.665897330',submissionData.speakingScore);
+        fd.append('entry.1528226896',submissionData.grammarScore);
+        fd.append('entry.543147037',submissionData.pct);
+        fd.append('entry.301386877',submissionData.writing);
+        fd.append('entry.1035810181',submissionData.speakingTranscript);
+        fd.append('entry.1451249480',submissionData.teacher);
+        return fd;
+    }
+
+    const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdrVV8m2p8QcgXK-ifK2H6By1kwAdcPm-Yp5SyB6DBgfOTiGw/formResponse';
+
+    function trySubmit(){
+        attempt++;
+        const status=document.getElementById('submitStatus');
+        const spinner=document.getElementById('submitSpinner');
+        if(status)status.textContent='Submitting... attempt '+attempt+' of '+maxAttempts;
+
+        const formData=buildFormData();
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),10000);
+
+        fetch(FORM_URL,{method:'POST',mode:'no-cors',body:formData,signal:controller.signal})
+        .then(()=>{
+            clearTimeout(timeout);
+            if(spinner)spinner.textContent='✅';
+            if(status){status.style.color='#166534';status.textContent='Submitted successfully!';}
+            if(statusEl){statusEl.style.background='#e8f5e9';statusEl.style.border='2px solid #66bb6a';}
+            if(btn)btn.style.display='none';
+        })
+        .catch(()=>{
+            clearTimeout(timeout);
+            if(attempt<maxAttempts){
+                if(status)status.textContent='Attempt '+attempt+' failed. Retrying in 2 seconds...';
+                setTimeout(trySubmit,2000);
+            }else{
+                // SAFETY NET 3: All retries failed — email fallback
+                if(spinner)spinner.textContent='⚠️';
+                if(status)status.style.color='#c62828';
+                if(statusEl){
+                    statusEl.style.background='#ffebee';
+                    statusEl.style.border='2px solid #ef5350';
+                    const emailBody='Student: '+submissionData.name+
+                                    '\nClass: '+submissionData.className+
+                                    '\nTeacher: '+submissionData.teacher+
+                                    '\nTest: C1 Final Test (JS2) — Session: '+submissionData.session+
+                                    '\nTotal MC Score: '+submissionData.totalScore+' ('+submissionData.pct+')'+
+                                    '\n\nSection Scores:'+
+                                    '\n  Vocabulary: '+submissionData.vocab+
+                                    '\n  Grammar: '+submissionData.grammarScore+
+                                    '\n  Writing: '+submissionData.writingScore+
+                                    '\n\nWriting Response:\n'+writingText;
+                    statusEl.innerHTML=
+                        '<div style="padding:20px;text-align:center">'+
+                            '<div style="font-size:2em">⚠️</div>'+
+                            '<h3 style="color:#c62828;margin:10px 0">Submission Failed</h3>'+
+                            '<p style="color:#333;margin-bottom:15px">Your internet connection may be down. Your results are saved on this device.</p>'+
+                            '<p style="color:#333;margin-bottom:15px"><strong>Your Score: '+submissionData.totalScore+' ('+submissionData.pct+')</strong></p>'+
+                            '<p style="color:#333;margin-bottom:20px">Please click below to email your results to your teacher:</p>'+
+                            '<a href="mailto:patricia@sqaeducation.org?subject='+encodeURIComponent('Final Test Results - '+studentName)+'&body='+encodeURIComponent(emailBody)+'" '+
+                               'style="display:inline-block;background:#00838F;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px">'+
+                               '📧 Email Results to Teacher'+
+                            '</a>'+
+                            '<p style="color:#888;font-size:12px;margin-top:15px">You can also screenshot this page as backup proof.</p>'+
+                            '<button onclick="trySubmit()" style="margin-top:10px;background:#F5A623;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600">🔄 Try Submitting Again</button>'+
+                        '</div>';
+                }
+            }
+        });
+    }
+    trySubmit();
+}
+</script>
+</body>
+</html>
