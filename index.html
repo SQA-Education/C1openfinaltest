@@ -34,15 +34,15 @@ const originalQuestions=[
 {cat:"Vocabulary",q:"I moonlight as a designer. What does \"moonlight\" mean?",opts:["Complaining","Creating a business plan","Working a second job","Investing in a new startup"],correct:2},
 {cat:"Vocabulary",q:"_____ is money made after covering costs.",opts:["Price","Profit","Product","Payment"],correct:1},
 {cat:"Phrasal Verbs",q:"\"Take on\" is used when you are:",opts:["Accepting new responsibility","Moving to a new place","Looking for information","Trusting someone"],correct:0},
-{cat:"Conditionals",q:"If the hotel staff _____ better training, complaints _____ decrease.",opts:["will be receive, will","receive, have","receives, would","receive, would"],correct:3},
-{cat:"Vocabulary",q:"Learning the spoken languages, joining clubs, and adapting to customs are examples of:",opts:["Integration","US Citizenship Test","Diversity","Heritage"],correct:0},
+{cat:"Conditionals",q:"If the hotel staff _____ better training, complaints _____ decrease.",opts:["will receive, will","received, will have","receive, would have","received, would"],correct:3},
+{cat:"Vocabulary",q:"Learning the local language, joining clubs, and adapting to customs are examples of:",opts:["Integration","US Citizenship Test","Diversity","Heritage"],correct:0},
 {cat:"Vocabulary",q:"Businesses looking for financial support need:",opts:["Startup","Scalability","Paperwork","Investment"],correct:3},
 {cat:"Vocabulary",q:"Studying customer preferences before launching a product is called:",opts:["Market Research","Pitch","Entrepreneurs","Borrowing money"],correct:0},
 {cat:"Future Continuous",q:"Don't call me at 8PM, I _____ the house.",opts:["will be cleaning","cleaning","will cleaned","cleans"],correct:0},
 {cat:"Modal Verbs",q:"Which sentence uses \"should\" correctly to give advice?",opts:["He should talks.","He should talking to a therapist.","He should to talk.","He should talk to a therapist."],correct:3},
 {cat:"Vocabulary",q:"When a person becomes unconscious, a doctor performs _____ to help breathing.",opts:["CPR","therapy","bandaging","diagnosis"],correct:0},
 {cat:"Vocabulary",q:"What does \"boost\" mean?",opts:["To arrange items","To maintain a certain level","To increase or improve","To reduce intensity"],correct:2},
-{cat:"Vocabulary",q:"The process to obtain full legal rights as a permanent resident is called:",opts:["Immigration","Integration","Identity","Citizenship"],correct:3},
+{cat:"Vocabulary",q:"The process by which a permanent resident gets full legal rights is called:",opts:["Immigration","Integration","Identity","Citizenship"],correct:3},
 {cat:"Vocabulary",q:"What is the name for a healthcare professional who arrives at the accident scene to provide life-saving care before the hospital:",opts:["pharmacist","dentist","receptionist","paramedic"],correct:3},
 {cat:"Future",q:"By summer, they _____ delivery services in 3 cities.",opts:["will offer","offer","would to offer","is offering"],correct:0},
 {cat:"Conditionals",q:"If you _____ help, I _____ happy to assist.",opts:["needs, is","needed, would to be","would need, will","need, will be"],correct:3},
@@ -50,7 +50,7 @@ const originalQuestions=[
 {cat:"Vocabulary",q:"A coworker talking about workplace frustrations is likely to:",opts:["Praise","Approve","Smile","Complain"],correct:3},
 {cat:"Vocabulary",q:"What does \"set apart\" mean?",opts:["To reserve money","To cancel an appointment","To escape","To make someone or something stand out as different"],correct:3},
 {cat:"Vocabulary",q:"Feeling overwhelmed by new customs after relocating is called:",opts:["Culture Shock","Identity","Heritage","Diversity"],correct:0},
-{cat:"Reported Speech",q:"He said he _____ the project yesterday.",opts:["will finish","finishes","have finished","would finish"],correct:3},
+{cat:"Reported Speech",q:"He said he _____ the project yesterday.",opts:["will finish","finishes","have finished","had finished"],correct:3},
 {cat:"Conditionals",q:"If the project _____ more resources, the team _____ ahead of time.",opts:["had, will finished","has, would finish","have, would finished","had, would finish"],correct:3},
 {cat:"Vocabulary",q:"A second job that brings in extra income outside of a primary, full-time job is called a:",opts:["volunteer opportunity","hobby","overtime","side hustle"],correct:3},
 {cat:"Vocabulary",q:"After naturalization, Maria is officially a _____ of Canada.",opts:["citizen","public servant","tourist","visitor"],correct:0},
@@ -58,7 +58,7 @@ const originalQuestions=[
 {cat:"Phrasal Verbs",q:"\"Get along\" in community means:",opts:["Move quickly","Be friendly with others","Compete","Organize meetings"],correct:1},
 {cat:"Vocabulary",q:"A ____________ recognizes effort or achievement.",opts:["reward","penalty","talent","timeline"],correct:0},
 {cat:"Vocabulary",q:"A small space at an event where a company gives information is called a:",opts:["booth","pitch","entry-level position","paperwork"],correct:0},
-{cat:"Polite Language",q:"Which customer service question is rude?",opts:["Could you tell me when store closes?","Can you explain how this works?","Do you know where exit is?","What do you want?"],correct:3}
+{cat:"Polite Language",q:"Which customer service question is rude?",opts:["Could you tell me when the store closes?","Can you explain how this works?","Do you know where the exit is?","What do you want?"],correct:3}
 ];
 // checkPreviousAttempt removed: retakes allowed on this version.
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
